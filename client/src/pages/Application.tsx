@@ -18,7 +18,7 @@ export default function Application() {
   const cycleId = cycle?.id ?? 0;
   const { data: form } = trpc.public.form.useQuery({ cycleId }, { enabled: cycleId > 0 });
   const saveDraft = trpc.application.saveDraft.useMutation({ onSuccess: result => { setApplicationRecord(result); toast.success(`Draft saved: ${result.applicationId}`); }, onError: error => toast.error(error.message) });
-  const submit = trpc.application.submit.useMutation({ onSuccess: result => { setLocked(true); toast.success(result.emailSent ? `Submitted ${result.applicationId}. Confirmation sent to ${candidate.email}.` : `Submitted ${result.applicationId}. We could not send the confirmation email; please contact official.ngcoders@gmail.com.`); }, onError: error => toast.error(error.message) });
+  const submit = trpc.application.submit.useMutation({ onSuccess: result => { setLocked(true); toast.success(`${result.applicationId} submitted. A Super Admin will share your Results login credentials through WhatsApp after approval.`); }, onError: error => toast.error(error.message) });
   const [answers, setAnswers] = useState<Record<string, unknown>>({});
   const [applicationRecord, setApplicationRecord] = useState<{ id?: number; applicationId: string; status: string } | null>(null);
   const [locked, setLocked] = useState(false);

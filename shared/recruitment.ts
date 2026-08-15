@@ -23,6 +23,22 @@ export const referralOptions = [
 
 export const referralPeople = ["VAMSI JINAGAM", "RAMYASREE", "AKASH", "TM1", "TM2", "TM3", "TM4"] as const;
 
+export function resultsWhatsAppMessage(applicationId: string, mobile: string) {
+  return `Hello,\n\nThese are the credentials of your Results login:\nUsername: ${applicationId}\nPassword: ${mobile}\n\nPlease use these details to log in to the NextGen Coders Results portal:\nhttps://nextgenport-mkxac9oq.manus.space\n\nRegards,\nNextGen Coders`;
+}
+
+export const ADMIN_WHATSAPP_SENDER_NOTICE = "This button opens WhatsApp in the account currently active on the admin device. It cannot force sender 7993973091 without a WhatsApp Business API integration.";
+
+export function approvedResultsWhatsAppHref(approved: boolean, applicationId: string, mobile: string) {
+  return approved && mobile.trim() ? resultsWhatsAppUrl(applicationId, mobile) : null;
+}
+
+export function resultsWhatsAppUrl(applicationId: string, mobile: string) {
+  const digits = mobile.replace(/\\D/g, "");
+  const internationalNumber = digits.length === 10 ? `91${digits}` : digits;
+  return `https://wa.me/${internationalNumber}?text=${encodeURIComponent(resultsWhatsAppMessage(applicationId, mobile))}`;
+}
+
 export function referralBonusPercent(referralPerson: string | null | undefined, decision: AutomaticDecision, referralCode?: string | null) {
   if (decision !== "Selected") return 0;
   if (referralPerson === "VAMSI JINAGAM" && referralCode === referralOptions[0].code) return 5;

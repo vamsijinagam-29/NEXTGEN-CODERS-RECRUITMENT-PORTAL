@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyReferralBonus, automaticDecisionForScore, canAccessPreview, canScoreReview, canonicalEvaluatorRecords, combinedScore, publicCycleMessage, referralOptions, resolveEvaluationTargetRole, resolveEvaluatorWorkspaceRole } from "../shared/recruitment";
+import { ADMIN_WHATSAPP_SENDER_NOTICE, applyReferralBonus, approvedResultsWhatsAppHref, automaticDecisionForScore, canAccessPreview, canScoreReview, canonicalEvaluatorRecords, combinedScore, publicCycleMessage, referralOptions, resolveEvaluationTargetRole, resolveEvaluatorWorkspaceRole, resultsWhatsAppMessage, resultsWhatsAppUrl } from "../shared/recruitment";
 
 describe("recruitment rules", () => {
   it("returns distinct public copy for every recruitment state", () => {
@@ -84,6 +84,18 @@ describe("recruitment rules", () => {
 
   it("defines the three requested referral codes", () => {
     expect(referralOptions.map(option => option.code)).toEqual(["NGC@FPT\\A@yhwpjfb#", "NGC@FCT\\B@dfghjn#", "NGC@FCT\\C@zxcvbn#"]);
+  });
+
+  it("builds the shared Results credentials WhatsApp message and applicant destination", () => {
+    const message = resultsWhatsAppMessage("NGC-CORE-2026-007", "7993973091");
+    expect(message).toContain("These are the credentials of your Results login:");
+    expect(message).toContain("Username: NGC-CORE-2026-007");
+    expect(message).toContain("Password: 7993973091");
+    expect(message).toContain("https://nextgenport-mkxac9oq.manus.space");
+    expect(resultsWhatsAppUrl("NGC-CORE-2026-007", "7993973091")).toContain("https://wa.me/917993973091?text=");
+    expect(approvedResultsWhatsAppHref(true, "NGC-CORE-2026-007", "7993973091")).toContain("https://wa.me/917993973091");
+    expect(approvedResultsWhatsAppHref(false, "NGC-CORE-2026-007", "7993973091")).toBeNull();
+    expect(ADMIN_WHATSAPP_SENDER_NOTICE).toContain("WhatsApp Business API integration");
   });
 
   it("applies selected-only referral bonuses and caps the final score", () => {

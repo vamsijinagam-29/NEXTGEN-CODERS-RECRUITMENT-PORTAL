@@ -40,6 +40,14 @@ export function createSubmissionEmail(payload: SubmissionEmailPayload) {
   return { from: config.from, to: payload.to, subject, text, html };
 }
 
+export async function verifySmtpCredentials() {
+  const config = getSmtpConfig();
+  if (!config.host || !config.user || !config.appPassword || !config.from) throw new Error("SMTP email configuration is incomplete.");
+  const transporter = nodemailer.createTransport({ host: config.host, port: config.port, secure: config.port === 465, auth: { user: config.user, pass: config.appPassword } });
+  await transporter.verify();
+  return true;
+}
+
 export async function sendSubmissionConfirmation(payload: SubmissionEmailPayload) {
   const config = getSmtpConfig();
   if (!config.host || !config.user || !config.appPassword || !config.from) throw new Error("SMTP email configuration is incomplete.");

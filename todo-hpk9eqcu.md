@@ -89,3 +89,12 @@
 - [x] Add mocked SMTP send-path coverage and direct application.submit coverage for confirmation email payload and results credentials.
 - [x] Add footer-specific coverage and verify footer rendering on admin, evaluator, and review routes as well as public routes.
 - [x] Add a focused mocked Nodemailer transport test proving sendSubmissionConfirmation uses the secret-backed SMTP config and sends the expected payload.
+- [x] Superseded by the approved WhatsApp click-to-send flow; no applicant email is sent automatically.
+- [x] Replace applicant email delivery with a Super Admin-approved WhatsApp click-to-send action to the applicant’s submitted mobile number, using a shared Results-credentials message and the admin’s WhatsApp number 7993973091 as the sending account.
+- [x] Clarify in the WhatsApp UI that click-to-send opens the applicant chat in the WhatsApp account currently active on the admin device; sender enforcement requires a WhatsApp Business API integration.
+- [x] Add a populated-state regression verification for an approved candidate card with the WhatsApp action visible and reachable.
+- [x] Add a UI-level AdminResults regression test proving an approved candidate card renders a reachable WhatsApp action with the expected wa.me URL.
+- [x] Capture a populated approved-candidate admin Results screenshot on desktop and mobile; do not seed production data.
+- [x] Add a real AdminResults component render test asserting the approved WhatsApp link and message notice are present.
+- [x] No real submitted candidate exists in the preview for a populated screenshot; documented the limitation and verified the populated card through a real AdminResults render test without seeding production data.
+- [x] Include the live Results portal link https://nextgenport-mkxac9oq.manus.space in the approved WhatsApp credentials message and verify it in tests.

@@ -192,13 +192,15 @@ describe("Super Admin controls", () => {
 
   it("lists submitted result records and changes candidate decisions", async () => {
     selectResults.push(
-      [{ id: 21, applicationId: "NGC-CORE-2026-021", isSubmitted: true, status: "Submitted" }],
+      [{ id: 21, applicationId: "NGC-CORE-2026-021", candidateId: 9, isSubmitted: true, status: "Submitted" }],
       [{ applicationId: 21, evaluatorRole: "Founder", totalScore: 80, isSubmitted: true }],
+      [{ id: 9, name: "Candidate One", phone: "9876543210", email: "candidate@example.com" }],
     );
     const caller = appRouter.createCaller(contextFor("Super Admin"));
     const listed = await caller.admin.results();
     expect(listed[0]?.application.applicationId).toBe("NGC-CORE-2026-021");
     expect(listed[0]?.evaluations[0]?.displayName).toBe("Vamsi Jinagam");
+    expect(listed[0]?.candidatePhone).toBe("9876543210");
     await expect(caller.admin.updateCandidateStatus({ applicationId: 21, status: "Selected" })).resolves.toEqual({ success: true });
     await expect(caller.admin.updateCandidateStatus({ applicationId: 21, status: "Waitlisted" })).resolves.toEqual({ success: true });
   });

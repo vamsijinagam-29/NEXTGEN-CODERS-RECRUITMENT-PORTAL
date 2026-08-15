@@ -29,7 +29,6 @@ import { makeSimplePdf } from "./report";
 import { applyReferralBonus, combinedScore, evaluatorDisplayNames, isEvaluationLocked, isSubmittedApplication, normalizeMobile, visibleEvaluationRecords } from "../shared/recruitment";
 import { authenticateRoleLogin } from "./roleLogin";
 import { sdk } from "./_core/sdk";
-import { sendSubmissionConfirmation } from "./email";
 
 const evaluatorProcedure = protectedProcedure.use(async ({ ctx, next }) => {
   const role = ctx.user.role;
@@ -139,19 +138,7 @@ export const appRouter = router({
       const cycle = await db.select().from(recruitmentCycles).where(eq(recruitmentCycles.id, application.cycleId)).limit(1);
       if (cycle[0]?.state !== "OPEN") throw new TRPCError({ code: "FORBIDDEN", message: "Applications are not currently open." });
       await db.update(applications).set({ isSubmitted: true, submittedAt: new Date(), status: "Submitted", submittedVersion: application.submittedVersion + 1 }).where(eq(applications.id, input.applicationId));
-      let emailSent = false;
-      try {
-        if (candidateResult[0].email) {
-          const configuredForm = await getCycleForm(application.cycleId);
-          const storedAnswers = ((application.answers as Record<string, unknown>) ?? {});
-          const labeledAnswers = Object.fromEntries(Object.entries(storedAnswers).map(([questionId, answer]) => [configuredForm.questions.find(question => String(question.id) === questionId)?.text ?? questionId, answer]));
-          await sendSubmissionConfirmation({ to: candidateResult[0].email, name: candidateResult[0].name, applicationId: application.applicationId, mobile: candidateResult[0].phone, answers: labeledAnswers, referralCode: application.referralCode, referralPerson: application.referralPerson });
-          emailSent = true;
-        }
-      } catch (error) {
-        console.error("[Email] Failed to send application confirmation", error);
-      }
-      return { success: true, applicationId: application.applicationId, emailSent };
+      return { success: true, applicationId: application.applicationId, message: "Submitted. A Super Admin will share your Results login credentials through WhatsApp after approval." };
     }),
   }),
   evaluator: router({
@@ -288,11 +275,14 @@ export const appRouter = router({
       if (!db) return [];
       const rows = await db.select().from(applications).orderBy(desc(applications.updatedAt));
       const evaluationRows = await db.select().from(evaluations).where(eq(evaluations.isSubmitted, true));
+      const candidateRowsResult = await db.select().from(candidates).orderBy(asc(candidates.id));
+      const candidateRows = Array.isArray(candidateRowsResult) ? candidateRowsResult : [];
       return rows.filter(row => row.isSubmitted).map(application => {
         const evaluationsForApplication = evaluationRows.filter(evaluation => evaluation.applicationId === application.id);
         const scoreByRole = Object.fromEntries(evaluationsForApplication.map(evaluation => [evaluation.evaluatorRole, evaluation.totalScore]));
         const scoreDetails = applyReferralBonus(combinedScore(scoreByRole), application.referralPerson, application.referralCode);
-        return { application, evaluations: evaluationsForApplication.map(evaluation => ({ ...evaluation, displayName: evaluatorDisplayNames[evaluation.evaluatorRole] })), finalScore: scoreDetails.finalScore, baseScore: scoreDetails.baseScore, referralBonusPercent: scoreDetails.bonusPercent, automaticDecision: scoreDetails.decision, resultsApproved: application.resultsApproved };
+        const candidate = candidateRows.find(row => row.id === application.candidateId);
+        return { application, candidateName: candidate?.name ?? "Candidate", candidatePhone: candidate?.phone ?? "", candidateEmail: candidate?.email ?? "", evaluations: evaluationsForApplication.map(evaluation => ({ ...evaluation, displayName: evaluatorDisplayNames[evaluation.evaluatorRole] })), finalScore: scoreDetails.finalScore, baseScore: scoreDetails.baseScore, referralBonusPercent: scoreDetails.bonusPercent, automaticDecision: scoreDetails.decision, resultsApproved: application.resultsApproved };
       });
     }),
     approveResult: adminProcedure.input(z.object({ applicationId: z.number().int().positive(), approved: z.boolean() })).mutation(async ({ ctx, input }) => {
