@@ -1,0 +1,5 @@
+# Verification notes
+
+The final automated verification run completed with `pnpm check` and 41 passing Vitest tests across six test files. Coverage includes direct role-login router session issuance, wrong-password rejection, role-link mismatch rejection, protected candidate deletion, dependent-record cleanup, contiguous application renumbering, selected-only referral bonuses, exact code-person mappings, and score capping at 100.
+
+Desktop screenshots were captured for `/login/founder`, `/login/fptm`, `/login/ramyasree`, `/login/akash`, `/login/admin`, and `/admin`. Mobile screenshots were captured for the same six routes at 390x844. The role-login captures show distinct workspace titles and names. The mobile Super Admin capture shows the authenticated recruitment command center with the candidate review queue rendered below the administration panels; each candidate row includes the status control and adjacent red remove action in the queue action area. The desktop capture shows the same controls in the wider row layout.

@@ -1,0 +1,2 @@
+ALTER TABLE `applications` MODIFY COLUMN `status` enum('Draft','Submitted','Under Review','Shortlisted','Interview Scheduled','Interview Completed','Project Required','Project Completed','Selected','Waitlisted','Not Selected','Hold','Withdrawn','Archived') NOT NULL DEFAULT 'Draft';--> statement-breakpoint
+ALTER TABLE `recruitment_cycles` ADD `resultsOpen` boolean DEFAULT false NOT NULL;

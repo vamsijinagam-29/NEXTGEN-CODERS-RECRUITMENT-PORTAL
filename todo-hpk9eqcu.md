@@ -1,0 +1,91 @@
+# Project TODO
+
+- [x] Audit the current public landing page against the NextGen Coders recruitment brief.
+- [x] Preserve the NextGen Coders blue and orange brand direction and professional technology/education aesthetic; the attached project did not contain the owner-provided logo asset, so the homepage uses a restrained text wordmark fallback rather than fabricating a replacement logo.
+- [x] Ensure the public homepage communicates the recruitment purpose, organization overview, Core Team purpose, areas of work, working model, eligibility, and disclaimer.
+- [x] Ensure public application availability is clearly controlled by published/open application state rather than an always-open CTA.
+- [x] Audit current routing and authentication boundaries for protected admin, Founder, FPTM, and Super Admin areas.
+- [x] Audit application and evaluation data model support for integrated applications, question management, candidate statuses, independent evaluator scores, and equal 25% weighting.
+- [x] Add or update Vitest coverage for implemented portal behavior and critical scoring/control logic.
+- [x] Run type checks, tests, and visual verification; resolve regressions.
+- [x] Save a checkpoint after all completed changes are verified.
+
+## Change history
+
+- [x] Session opened from attached project brief; implementation scope reviewed against the current project state.
+
+## Completed
+
+- [x] Opened the attached NextGen Coders recruitment portal project for editing.
+- [x] Created the session-specific todo tracker before implementation work.
+- [x] Expand the public homepage with the required Core Team purpose, work areas, working model, eligibility, and disclaimer sections; remove fabricated vision metrics and keep application status dynamic.
+- [x] Add protected Super Admin UI to create, edit, enable/disable, and remove application questions.
+- [x] Add protected Super Admin UI to open, publish, pause, close, and lock public applications with clear state feedback.
+- [x] Add Vitest coverage for Super Admin question mutations and application state controls.
+- [x] Add a Super Admin create-cycle starter control so a cycle can be created before questions are managed or applications are opened.
+- [x] Add Vitest tests for Super Admin question management procedures: createQuestion, updateQuestion, setQuestionStatus, and deleteQuestion.
+- [x] Add Vitest tests for Super Admin application availability controls: createCycle and setCycleState for OPEN, PAUSED, CLOSED, PREVIEW, and ARCHIVED behavior.
+- [x] Add a protected review route where evaluators can open submitted applications and see candidate details, question labels, sections, and answers.
+- [x] Connect evaluator scoring inputs, remarks, save-draft, final-submit locking, and equal-weight combined scoring to the review screen.
+- [x] Add evaluator isolation and submitted-only review tests, then verify the queue-to-review flow visually.
+- [x] Connect the four-evaluator 25% combined score to the review screen and display its submission state.
+- [x] Add deterministic submitted-only review/scoring coverage for draft rejection and evaluator locking.
+- [x] Re-verify the queue-to-review flow after the combined-score and submitted-only safeguards are added.
+- [x] Refresh the combined score immediately after evaluation save/submit.
+- [x] Add direct tests for unsubmitted-application scoring rejection and final evaluation lock enforcement; review retrieval also remains guarded by the same submitted-only predicate.
+- [x] Keep Founder, FPTM team, FPTM-RamyaSree, and FPTM-Akash evaluation records and completion states separate in the UI and backend.
+- [x] Show the separate evaluator scores to Super Admin and add Super Admin candidate decisions such as Selected, Submitted, Waitlisted, Not Selected, Hold, and related statuses.
+- [x] Add a Super Admin-controlled Results tab with open/lock visibility controls.
+- [x] Add candidate results login using application ID as username and submitted mobile number as password, with protected result disclosure.
+- [x] Display the requested evaluator names: Vamsi Jinagam, Team Members, Ramya Sree, Akash, and Vamsi Jinagam for Super Admin.
+- [x] Add tests and responsive verification for evaluator separation, Super Admin decisions, results locking, and candidate login.
+- [x] Add a distinct FPTM team-member evaluator role to the schema, evaluator authorization, score breakdown, and role labels; keep Super Admin as the decision owner rather than a score contributor.
+- [x] Refactor AdminResults to use one connected Tabs root for Results and Results access content.
+- [x] Require a mobile number before application submission so candidate results login is usable; legacy missing-phone records receive a generic credential error.
+- [x] Add direct tests for results login, locked/open results behavior, Super Admin results state, evaluator labels, and decision controls.
+- [x] Enforce stored mobile-number presence in application submission, including legacy drafts.
+- [x] Add direct tests for Super Admin results listing and candidate decision changes, including Waitlisted and Selected.
+- [x] Make the Super Admin review route read-only and prevent it from invoking evaluator score mutations.
+- [x] Preserve scoring actions for Founder, FPTM, Ramya Sree, and Akash, then test the review mutation guard.
+- [x] Enable Founder, FPTM, Ramya Sree, and Akash scoring paths; Super Admin can now select a specific evaluator record when scoring from the review page, while each evaluator account remains restricted to its assigned role.
+- [x] Add regression coverage for all evaluator roles, explicit Super Admin role selection, and the role-specific review experience.
+- [x] Ensure each evaluator workspace resolves and displays only its own role-specific score and remarks record: Founder, FPTM Team Members, Ramya Sree, and Akash.
+- [x] Ensure Super Admin can compare all four independent evaluator records without one reviewer’s score replacing the others.
+- [x] Add regression coverage for four-role authorization/isolation and verify role-qualified evaluator contexts.
+- [x] Diagnose and fix the Super Admin /admin Failed to fetch query error without weakening protected admin access; added bounded retries for transient network failures.
+- [x] Run tests and verify the repaired /admin dashboard and protected admin queries.
+- [x] Extract the transient-fetch recovery policy into a testable helper and cover retry limits/delays for interrupted batched admin requests.
+- [x] Verify the /admin protected query batch recovers after a simulated transient fetch interruption without retrying authorization or validation failures; deterministic coverage now simulates one interrupted batch and verifies recovery plus non-retry of authorization failures.
+- [x] Fix the repeated evaluator-scoring access bug so Founder, FPTM Team Members, Ramya Sree, and Akash can enter and submit scores independently; workspace role is now persisted and explicit evaluator routes are score-enabled even when the session identity is Super Admin.
+- [x] Add deterministic coverage proving all four evaluator roles are score-enabled while Super Admin remains separate; type checks, 25 tests, and role-qualified review verification pass.
+- [x] Add automated scoring-mode coverage for all four evaluator roles and Super Admin without a selected role.
+- [x] Add automated coverage for explicit route role and persisted workspace role resolution.
+- [x] Fix the explicit evaluator-role propagation bug so `/review/:id?role=Founder` and the other role-qualified routes pass the selected role into scoring mutations.
+- [x] Add regression coverage for role-qualified save payloads and evaluator-role validation.
+- [x] Add direct saveEvaluation router coverage for valid Founder, FPTM, Ramya Sree, and Akash evaluatorRole payloads.
+- [x] Add direct saveEvaluation router coverage rejecting missing or invalid evaluatorRole payloads for Super Admin scoring.
+- [x] Correct Ramya Sree and Akash workspace identity labels so their welcome/header copy uses their own names rather than Vamsi Jinagam.
+- [x] Add automatic four-evaluator final-score bands: 0-50 Not Selected, 51-60 Under Review, 61-70 Hold, 71-80 Waitlisted, 81-90 Shortlisted, and 91-100 Selected.
+- [x] Show the four-evaluator final score beside the application ID in Super Admin Results and let Super Admin approve/publish the automatic decision to candidate results.
+- [x] Add referral code and referral person fields after mobile number, with the three supplied codes and seven selectable referral people.
+- [x] Add validation, database persistence, tests, and responsive verification for the new workflow.
+- [x] Add direct Vitest coverage for application.saveDraft referral validation/persistence and admin.approveResult automatic-decision publishing behavior.
+- [x] Capture and review mobile-sized screenshots for the updated /apply and /admin Results workflows, then record responsive verification.
+- [x] Add Super Admin-only candidate removal with safe dependent-record cleanup and contiguous application numbering after deletion.
+- [x] Add separate role-specific sign-in links for Founder, FPTM, FPTM-RamyaSree, FPTM-Akash, and Super Admin without exposing passwords in source code.
+- [x] Add secure credential configuration and role-authentication tests for the five evaluator/admin accounts.
+- [x] Add referral-based selected-candidate score bonuses: 5% for Vamsi Jinagam, 3% for RamyaSree/Akash, and 1% for TM1-TM4, with a capped final score.
+- [x] Add Super Admin UI controls, tests, and responsive verification for the new workflows.
+- [x] Add direct router coverage for auth.roleLogin, including correct role login, wrong-password rejection, and role-link mismatch rejection.
+- [x] Capture desktop and mobile screenshots for the role-login pages and Super Admin candidate-removal control, then explicitly verify delete-control placement.
+- [x] Capture all five role-login pages on desktop and mobile, plus authenticated Super Admin queue views showing the remove buttons beside status controls.
+- [x] Capture mobile screenshots for FPTM, Ramya Sree, Akash, and Super Admin login pages, and explicitly confirm the authenticated Super Admin queue shows candidate rows with remove buttons beside status controls on mobile.
+- [x] Replace the five separate role-login pages and homepage role menu with one unified login page containing a role selector for Founder, FPTM, FPTM-RamyaSree, FPTM-Akash, and Super Admin.
+- [x] Show only “Super Admin” in the unified login workspace selector, without the Vamsi Jinagam name.
+- [x] Send a complete submission confirmation email to the applicant email with the submitted form details, application ID, and results-login username/password.
+- [x] Configure secure email delivery from official.ngcoders@gmail.com without committing mailbox credentials.
+- [x] Add a shared footer across public, application, results, login, evaluator, review, and admin pages with copyright, contact email mailto link, WhatsApp link, and Team NextGen Coders attribution.
+- [x] Add email and footer tests, then verify the new flows responsively.
+- [x] Add mocked SMTP send-path coverage and direct application.submit coverage for confirmation email payload and results credentials.
+- [x] Add footer-specific coverage and verify footer rendering on admin, evaluator, and review routes as well as public routes.
+- [x] Add a focused mocked Nodemailer transport test proving sendSubmissionConfirmation uses the secret-backed SMTP config and sends the expected payload.

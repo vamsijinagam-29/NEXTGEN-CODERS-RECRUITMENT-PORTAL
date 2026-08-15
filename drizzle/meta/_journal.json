@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1786793779497,
+      "tag": "0000_spicy_christian_walker",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1786794100966,
+      "tag": "0001_zippy_anita_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786794453636,
+      "tag": "0002_magenta_korath",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1786799669309,
+      "tag": "0003_dazzling_red_ghost",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1786800181171,
+      "tag": "0004_brave_mentallo",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1786812601617,
+      "tag": "0005_keen_boomer",
+      "breakpoints": true
+    }
+  ]
+}

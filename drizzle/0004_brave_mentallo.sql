@@ -1,0 +1,2 @@
+ALTER TABLE `evaluations` MODIFY COLUMN `evaluatorRole` enum('Super Admin','Founder','FPTM','FPTM-RamyaSree','FPTM-Akash') NOT NULL;--> statement-breakpoint
+ALTER TABLE `users` MODIFY COLUMN `role` enum('user','Super Admin','Founder','FPTM','FPTM-RamyaSree','FPTM-Akash') NOT NULL DEFAULT 'user';
